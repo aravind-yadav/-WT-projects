@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Regestration Form</title>
+    <style> 
+        form{
+            width: 200px;
+             padding: 60px;
+             border: 2px solid #333;
+             border-radius: 10px;
+             background: #f9f9f9;
+        }
+        button{
+            margin-top: 20%;
+            margin-left: 30%;
+            color: rgb(0, 0, 0);
+            background-color: chartreuse;
+        }
+        input{
+         width: 90%;  
+         padding: 2%; 
+         margin-top: 2%;
+        }
+    </style>
+</head>
+<body>
+    <form id ="userForm">
+        <label>Name: </label><br> 
+        <input type="text" id ="name" required><br> 
+        
+        <label> Email id :</label><br>
+        <input type="text" id ="email-id" required> <br>
+        <label>password: </label><br>
+        <input type ="text" id ="password" required>
+        <button type="button" onclick="save()">Save</button>
+
+
+    </form>
+    <script>
+    function save() {
+      // Get values from inputs
+      let name = document.getElementById("name").value;
+      let email = document.getElementById("email").value;
+      let password = document.getElementById("password").value;
+
+      // Create object
+      let user = {
+        name: name,
+        email: email,
+        password: password
+      };
+
+      // Store in localStorage (like a mini-database in browser)
+      localStorage.setItem("userData", JSON.stringify(user));
+
+      // Show confirmation
+      alert("User details saved successfully!");
+
+      // Log to console (for checking)
+      console.log("Saved User:", user);
+    }
+  </script>
+</body>
+</html>
